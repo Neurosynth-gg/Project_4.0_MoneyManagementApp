@@ -2,17 +2,111 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Money Management</title>
+
+    <!-- App Icons & Mobile PWA Metadata -->
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Money Manager" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+
+    <style>
+      #app-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        background-color: #000000;
+        color: #ffffff;
+        transition: opacity 0.32s ease, transform 0.32s ease;
+      }
+      #app-splash.splash-light {
+        background-color: #FAFAFA;
+        color: #111827;
+      }
+      #app-splash.splash-hide {
+        opacity: 0;
+        transform: scale(1.02);
+        pointer-events: none;
+      }
+      #app-splash-logo {
+        width: 76px;
+        height: 76px;
+        border-radius: 20px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+        animation: splashPulse 1.6s ease-in-out infinite;
+      }
+      #app-splash-bar {
+        width: 96px;
+        height: 2px;
+        border-radius: 9999px;
+        background: rgba(156, 163, 175, 0.28);
+        overflow: hidden;
+        position: relative;
+      }
+      #app-splash-bar::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        width: 45%;
+        border-radius: 9999px;
+        background: currentColor;
+        animation: splashSlide 1s ease-in-out infinite;
+      }
+      @keyframes splashPulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+      }
+      @keyframes splashSlide {
+        0% { transform: translateX(-110%); }
+        100% { transform: translateX(240%); }
+      }
+    </style>
+    <script>
+      try {
+        var raw = localStorage.getItem('monolith_finance_settings_v2');
+        if (raw) {
+          var s = JSON.parse(raw);
+          if (s && s.theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body class="bg-[#FAFAFA] dark:bg-[#000000] text-[#111827] dark:text-neutral-100 antialiased selection:bg-[#111827] selection:text-white dark:selection:bg-white dark:selection:text-black">
+    <!-- Custom Branded Loading / Splash Screen -->
+    <div id="app-splash" aria-label="Loading Money Management">
+      <svg id="app-splash-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <rect width="512" height="512" rx="112" fill="#000"/>
+        <path fill="#fff" d="M263.00 80.14A176 176 0 0 1 263.00 431.86L263.00 379.80A124 124 0 0 0 263.00 132.20ZM249.00 431.86A176 176 0 0 1 90.91 317.00L140.42 300.91A124 124 0 0 0 249.00 379.80ZM86.58 303.69A176 176 0 0 1 146.97 117.84L177.57 159.96A124 124 0 0 0 136.09 287.60ZM158.29 109.61A176 176 0 0 1 249.00 80.14L249.00 132.20A124 124 0 0 0 188.89 151.73Z"/>
+        <circle cx="256" cy="256" r="48" fill="#fff"/>
+      </svg>
+      <div id="app-splash-bar"></div>
+    </div>
+    <script>
+      if (!document.documentElement.classList.contains('dark')) {
+        var el = document.getElementById('app-splash');
+        if (el) el.classList.add('splash-light');
+      }
+    </script>
+
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
